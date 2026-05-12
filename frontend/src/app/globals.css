@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --apl-gold: #f5a623;
+  --apl-amber: #e8891a;
+  --apl-red: #e63946;
+  --apl-dark: #0a0e1a;
+  --apl-darker: #060912;
+  --apl-surface: #111827;
+  --apl-border: #1f2d45;
+  --pitch-green: #1a4a2e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--apl-darker);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(245,166,35,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(230,57,70,0.05) 0%, transparent 50%);
+}
+
+/* Cricket pitch texture */
+.pitch-surface {
+  background: radial-gradient(ellipse at center, #2d7a4a 0%, #1a4a2e 40%, #0f2d1c 100%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--apl-darker); }
+::-webkit-scrollbar-thumb { background: var(--apl-border); border-radius: 2px; }
+
+/* Decision timer glow */
+.timer-urgent { box-shadow: 0 0 20px rgba(230,57,70,0.5); }
+.timer-ok { box-shadow: 0 0 20px rgba(245,166,35,0.3); }
+
+/* Score pop animation */
+@keyframes scoreReveal {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.score-reveal { animation: scoreReveal 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards; }
+
+/* Leaderboard rank change */
+@keyframes rankUp { 0%,100% { color: #4ade80; } 50% { color: #86efac; } }
+@keyframes rankDown { 0%,100% { color: #f87171; } 50% { color: #fca5a5; } }
+.rank-up { animation: rankUp 1s ease; }
+.rank-down { animation: rankDown 1s ease; }
+
+/* Fielder drag */
+.fielder-dragging { cursor: grabbing !important; opacity: 0.8; }
+.fielder { cursor: grab; transition: transform 0.15s ease; }
+.fielder:hover { transform: scale(1.2); }
+
+/* Glass card */
+.glass {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(31, 45, 69, 0.8);
+}
